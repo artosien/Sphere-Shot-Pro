@@ -2,24 +2,26 @@ import { useState, useRef, useCallback } from 'react';
 import Webcam from 'react-webcam';
 import { useNavigate } from 'react-router-dom';
 
+const TOTAL_NEEDED = 12;
+const CAPTURE_GRID_ARRAY = Array.from({ length: TOTAL_NEEDED });
+
 export default function Capture() {
   const navigate = useNavigate();
   const webcamRef = useRef<Webcam>(null);
   const [capturedCount, setCapturedCount] = useState(0);
-  const totalNeeded = 12;
   const [alignment, setAlignment] = useState(true); // Mock alignment
 
   const handleCapture = useCallback(() => {
     const imageSrc = webcamRef.current?.getScreenshot();
     // In a real app, we would save this image
-    if (capturedCount < totalNeeded) {
+    if (capturedCount < TOTAL_NEEDED) {
         setCapturedCount(prev => prev + 1);
     } else {
         navigate('/stitching');
     }
-  }, [webcamRef, capturedCount, navigate, totalNeeded]);
+  }, [webcamRef, capturedCount, navigate]);
 
-  const progress = (capturedCount / totalNeeded) * 100;
+  const progress = (capturedCount / TOTAL_NEEDED) * 100;
   const strokeDashoffset = 226 - (226 * progress) / 100;
 
   return (
@@ -45,7 +47,7 @@ export default function Capture() {
         <div className="bg-black/40 backdrop-blur-md p-3 rounded-xl border border-white/10 flex flex-col gap-2">
             <div className="relative w-24 h-16 border border-white/20 rounded-md bg-white/5 overflow-hidden">
                 <div className="absolute inset-0 grid grid-cols-4 grid-rows-3 gap-1 p-1">
-                    {Array.from({ length: 12 }).map((_, i) => (
+                    {CAPTURE_GRID_ARRAY.map((_, i) => (
                         <div key={i} className="flex items-center justify-center">
                             <div className={`size-1.5 rounded-full ${i < capturedCount ? 'bg-primary' : 'bg-white/10'}`}></div>
                         </div>
@@ -54,7 +56,7 @@ export default function Capture() {
             </div>
             <div className="flex justify-between items-center px-0.5">
                 <span className="text-[8px] font-bold uppercase tracking-wider text-white/60">Sphere Map</span>
-                <span className="text-[8px] font-bold text-primary">{capturedCount}/12</span>
+                <span className="text-[8px] font-bold text-primary">{capturedCount}/{TOTAL_NEEDED}</span>
             </div>
         </div>
       </div>
@@ -114,12 +116,12 @@ export default function Capture() {
                 </button>
 
                 <button
-                    onClick={capturedCount >= totalNeeded ? () => navigate('/stitching') : handleCapture}
+                    onClick={capturedCount >= TOTAL_NEEDED ? () => navigate('/stitching') : handleCapture}
                     className="relative size-16 rounded-full bg-white flex items-center justify-center shadow-2xl transition-transform active:scale-90"
                 >
                     <div className="size-14 rounded-full border-2 border-black/10 flex items-center justify-center">
-                        <div className={`size-12 rounded-full ${capturedCount >= totalNeeded ? 'bg-green-500' : 'bg-primary'}`}>
-                             {capturedCount >= totalNeeded && <span className="material-symbols-outlined text-white">check</span>}
+                        <div className={`size-12 rounded-full ${capturedCount >= TOTAL_NEEDED ? 'bg-green-500' : 'bg-primary'}`}>
+                             {capturedCount >= TOTAL_NEEDED && <span className="material-symbols-outlined text-white">check</span>}
                         </div>
                     </div>
                 </button>
