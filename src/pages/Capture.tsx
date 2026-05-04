@@ -10,7 +10,7 @@ export default function Capture() {
   const [alignment, setAlignment] = useState(true); // Mock alignment
 
   const handleCapture = useCallback(() => {
-    const imageSrc = webcamRef.current?.getScreenshot();
+    webcamRef.current?.getScreenshot();
     // In a real app, we would save this image
     if (capturedCount < totalNeeded) {
         setCapturedCount(prev => prev + 1);
