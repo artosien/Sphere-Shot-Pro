@@ -7,11 +7,11 @@ export default function Capture() {
   const webcamRef = useRef<Webcam>(null);
   const [capturedCount, setCapturedCount] = useState(0);
   const totalNeeded = 12;
-  const [alignment, setAlignment] = useState(true); // Mock alignment
+  const [alignment] = useState(true); // Mock alignment
 
   const handleCapture = useCallback(() => {
-    const imageSrc = webcamRef.current?.getScreenshot();
-    // In a real app, we would save this image
+    // In a real app, we would save the image
+    webcamRef.current?.getScreenshot();
     if (capturedCount < totalNeeded) {
         setCapturedCount(prev => prev + 1);
     } else {
